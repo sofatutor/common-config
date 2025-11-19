@@ -33,9 +33,6 @@ class RelevantSpecRunner
 
     display_specs_to_run
 
-    # Uncomment this to prompt the user for confirmation
-    # return unless prompt_user?
-
     run_specs
   end
 
@@ -105,24 +102,6 @@ class RelevantSpecRunner
     @spec_files.sort.each do |spec|
       warn "  #{spec}"
     end
-  end
-
-  def prompt_user?
-    # Check if we can prompt via TTY
-    return true unless File.exist?('/dev/tty')
-
-    print "[relevant-specs] Run these specs now? [Y/n] "
-    STDOUT.flush
-
-    # Read from /dev/tty instead of STDIN (which git uses for hook data)
-    File.open('/dev/tty', 'r') do |tty|
-      response = tty.gets.to_s.strip.downcase
-      return response.empty? || !['n', 'no'].include?(response)
-    end
-  rescue => e
-    # If we can't prompt, proceed with running specs
-    warn "[relevant-specs] Cannot prompt (#{e.message}); proceeding with specs."
-    true
   end
 
   def run_specs
