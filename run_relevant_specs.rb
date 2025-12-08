@@ -108,7 +108,7 @@ class RelevantSpecRunner
     spec_list = @spec_files.sort.join(' ')
 
     # Run specs and capture success status
-    if system("bundle exec rspec --format progress --fail-fast #{spec_list}")
+    if system("bin/rspec --format progress --fail-fast #{spec_list}")
       exit 0
     else
       handle_failed_specs
